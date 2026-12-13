@@ -2,6 +2,10 @@
   "type": "module",
   "scripts": {
     "start": "node src/main.js",
-    "test": "node --test"
-  }
+    "test": "node --test",
+    "check": "node --test",
+    "examples": "node examples/functions-and-references.js"
+  },
+  "name": "tip-practice-02",
+  "version": "1.0.0"
 }

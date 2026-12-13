@@ -1,1 +1,12 @@
-{"type": "module", "scripts": {"dev": "vite", "test": "node --test"}, "devDependencies": {"vite": "^7.0.0"}}
+{
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "vite": "^7.0.0"
+  },
+  "name": "tip-practice-04",
+  "version": "1.0.0"
+}

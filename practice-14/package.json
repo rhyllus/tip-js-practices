@@ -3,7 +3,13 @@
   "scripts": {
     "start": "node src/server.js",
     "test": "node --test",
-    "dev": "vite"
+    "dev": "vite",
+    "coverage": "node --experimental-test-coverage --test",
+    "check:markers": "node scripts/check-markers.js",
+    "quality": "npm run check:markers && npm run coverage",
+    "db:prepare": "node --env-file-if-exists=.env scripts/db-prepare.js",
+    "test:db": "node --env-file-if-exists=.env scripts/db-test.js",
+    "smoke": "node scripts/smoke.js"
   },
   "dependencies": {
     "express": "5.1.0",
@@ -11,5 +17,7 @@
   },
   "devDependencies": {
     "vite": "^7.0.0"
-  }
+  },
+  "name": "tip-practice-14",
+  "version": "1.0.0"
 }

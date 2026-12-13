@@ -1,0 +1,1 @@
+const original={title:'Задача'};const alias=original;const copy={...original};alias.title='Изменено';console.log(original,copy);function sum(a,b){return a+b}console.log(sum(2,3));console.log([1,2,3].map(x=>x*2));

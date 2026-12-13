@@ -1,7 +1,6 @@
 {
   "type": "module",
   "scripts": {
-    "start": "node src/main.js",
     "test": "node --test",
     "dev": "vite",
     "build": "vite build"
@@ -12,5 +11,7 @@
   },
   "devDependencies": {
     "vite": "^7.0.0"
-  }
+  },
+  "name": "tip-practice-07",
+  "version": "1.0.0"
 }

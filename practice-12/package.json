@@ -3,7 +3,9 @@
   "scripts": {
     "start": "node src/server.js",
     "test": "node --test",
-    "dev": "vite"
+    "dev": "vite",
+    "db:prepare": "node --env-file-if-exists=.env scripts/db-prepare.js",
+    "test:db": "node --env-file-if-exists=.env scripts/db-test.js"
   },
   "dependencies": {
     "express": "5.1.0",
@@ -11,5 +13,7 @@
   },
   "devDependencies": {
     "vite": "^7.0.0"
-  }
+  },
+  "name": "tip-practice-12",
+  "version": "1.0.0"
 }

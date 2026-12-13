@@ -13,5 +13,7 @@
   },
   "devDependencies": {
     "vite": "^7.0.0"
-  }
+  },
+  "name": "tip-practice-10",
+  "version": "1.0.0"
 }

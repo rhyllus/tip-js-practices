@@ -3,12 +3,17 @@
   "scripts": {
     "start": "node src/server.js",
     "test": "node --test",
-    "dev": "vite"
+    "dev": "vite",
+    "check:api": "node --test test/http.test.js",
+    "check:client": "node --test test/client.test.js",
+    "check:integration": "node --test test/http.test.js"
   },
   "dependencies": {
     "express": "5.1.0"
   },
   "devDependencies": {
     "vite": "^7.0.0"
-  }
+  },
+  "name": "tip-practice-05",
+  "version": "1.0.0"
 }
