@@ -1,0 +1,1 @@
+import {loadInitialData} from './api-client.js';console.log(await loadInitialData({priority:'medium'}));
