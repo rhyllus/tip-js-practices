@@ -4,18 +4,26 @@
     "start": "node src/server.js",
     "test": "node --test",
     "dev": "vite",
-    "coverage": "node --experimental-test-coverage --test",
+    "coverage": "node --experimental-test-coverage --test-coverage-lines=85 --test-coverage-functions=85 --test-coverage-branches=75 --test",
     "check:markers": "node scripts/check-markers.js",
-    "quality": "npm run check:markers && npm run coverage",
+    "quality": "npm run lint && npm run format:check && npm run check:markers && npm run coverage",
     "db:prepare": "node --env-file-if-exists=.env scripts/db-prepare.js",
-    "test:db": "node --env-file-if-exists=.env scripts/db-test.js",
-    "smoke": "node scripts/smoke.js"
+    "test:db": "node scripts/db-integration.js",
+    "smoke": "node scripts/smoke.js",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "dependencies": {
     "express": "5.1.0",
     "pg": "^8.13.0"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.2",
     "vite": "^7.0.0"
   },
   "name": "tip-practice-14",

@@ -5,7 +5,7 @@
     "test": "node --test",
     "dev": "vite",
     "db:prepare": "node --env-file-if-exists=.env scripts/db-prepare.js",
-    "test:db": "node --env-file-if-exists=.env scripts/db-test.js"
+    "test:db": "node scripts/db-integration.js"
   },
   "dependencies": {
     "express": "5.1.0",
