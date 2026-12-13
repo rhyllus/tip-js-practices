@@ -1,0 +1,1 @@
+import {createApp} from './app.js';createApp().listen(5505,'127.0.0.1');
