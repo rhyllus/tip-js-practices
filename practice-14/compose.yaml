@@ -1,0 +1,26 @@
+services:
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_USER: tip_app
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD}
+      POSTGRES_DB: tip_tasks
+    volumes:
+      - dbdata:/var/lib/postgresql
+      - ./sql/01_schema.sql:/docker-entrypoint-initdb.d/01.sql:ro
+      - ./sql/02_seed.sql:/docker-entrypoint-initdb.d/02.sql:ro
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U tip_app -d tip_tasks']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+  api:
+    build: .
+    environment:
+      DATABASE_URL: postgresql://tip_app:${DB_PASSWORD}@db:5432/tip_tasks
+    ports: ['127.0.0.1:5505:5505']
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  dbdata:
