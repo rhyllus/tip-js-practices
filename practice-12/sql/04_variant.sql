@@ -1,0 +1,1 @@
+SELECT priority,count(*) FROM tasks GROUP BY priority ORDER BY CASE priority WHEN 'high' THEN 1 WHEN 'medium' THEN 2 ELSE 3 END;
