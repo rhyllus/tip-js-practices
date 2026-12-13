@@ -7,8 +7,8 @@ services:
       POSTGRES_DB: tip_tasks
     volumes:
       - dbdata:/var/lib/postgresql
-      - ./sql/01_schema.sql:/docker-entrypoint-initdb.d/01.sql:ro
-      - ./sql/02_seed.sql:/docker-entrypoint-initdb.d/02.sql:ro
+      - ./sql/01_schema.sql:/docker-entrypoint-initdb.d/01.sql:ro,Z
+      - ./sql/02_seed.sql:/docker-entrypoint-initdb.d/02.sql:ro,Z
     healthcheck:
       test: [CMD-SHELL, 'pg_isready -U tip_app -d tip_tasks']
       interval: 5s
