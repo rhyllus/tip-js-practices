@@ -1,0 +1,17 @@
+INSERT INTO categories(id,name) VALUES (1,'Учёба');
+INSERT INTO categories(id,name) VALUES (2,'Проект');
+INSERT INTO categories(id,name) VALUES (3,'Организация');
+INSERT INTO tasks(id,title,completed,priority,category_id) VALUES (1,'Изучить функции',true,'medium',1);
+INSERT INTO tasks(id,title,completed,priority,category_id) VALUES (4,'Подготовить модель задач',false,'high',2);
+INSERT INTO tasks(id,title,completed,priority,category_id) VALUES (7,'Проверить методы массивов',false,'low',1);
+INSERT INTO tasks(id,title,completed,priority,category_id) VALUES (10,'Оформить README',true,'medium',3);
+INSERT INTO tasks(id,title,completed,priority,category_id) VALUES (13,'Изучить HTTP',false,'high',1);
+INSERT INTO tasks(id,title,completed,priority,category_id) VALUES (16,'Проверить API',true,'high',2);
+INSERT INTO tasks(id,title,completed,priority,category_id) VALUES (19,'Настроить окружение',true,'medium',3);
+INSERT INTO tasks(id,title,completed,priority,category_id) VALUES (22,'Изучить формы',false,'low',2);
+INSERT INTO tasks(id,title,completed,priority,category_id) VALUES (25,'Подготовить клиент',true,'high',2);
+INSERT INTO tasks(id,title,completed,priority,category_id) VALUES (28,'Настроить сервер',false,'medium',2);
+INSERT INTO tasks(id,title,completed,priority,category_id) VALUES (31,'Описать запуск',false,'low',3);
+INSERT INTO tasks(id,title,completed,priority,category_id) VALUES (34,'Подготовить релиз',false,'high',2);
+SELECT setval(pg_get_serial_sequence('categories','id'),(SELECT max(id) FROM categories));
+SELECT setval(pg_get_serial_sequence('tasks','id'),(SELECT max(id) FROM tasks));
